@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  server:
+    build: ./server
+    ports:
+      - "3001:3001"
+      - "3002:3002"
+    environment:
+      - HTTP_PORT=3001
+      - WS_PORT=3002
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+  client:
+    build: ./client
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+    restart: unless-stopped
